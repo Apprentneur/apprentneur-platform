@@ -1,28 +1,14 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar     from './components/Navbar';
-import Feed       from './pages/Feed';
-import VideoPage  from './pages/VideoPage';
-import Upload     from './pages/Upload';
-import Profile    from './pages/Profile';
-import Login      from './pages/Login';
-import Register   from './pages/Register';
-import StaffQueue from './pages/StaffQueue';
+import axios from 'axios';
 
-function App() {
-  return (
-    <Router>
-      <Navbar />
-      <Routes>
-        <Route path='/'           element={<Feed />} />
-        <Route path='/video/:id'  element={<VideoPage />} />
-        <Route path='/upload'     element={<Upload />} />
-        <Route path='/profile/:id' element={<Profile />} />
-        <Route path='/login'      element={<Login />} />
-        <Route path='/register'   element={<Register />} />
-        <Route path='/staff'      element={<StaffQueue />} />
-      </Routes>
-    </Router>
-  );
-}
+const API = axios.create({
+  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api'
+});
 
-export default App;
+// Attach the auth token to every request automatically
+API.interceptors.request.use(config => {
+  const token = localStorage.getItem('token');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+export default API;
