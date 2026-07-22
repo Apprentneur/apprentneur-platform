@@ -6,8 +6,7 @@ import VideoCard from '../components/VideoCard';
 function Feed() {
   const [videos, setVideos]     = useState([]);
   const [level, setLevel]       = useState('');
-  const [vocation, setVocation] = useState('');
-
+const [vocation] = useState('');
   useEffect(() => {
     API.get('/videos', { params: { level, vocation } })
        .then(res => setVideos(res.data))
